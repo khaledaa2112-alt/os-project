@@ -1,0 +1,38 @@
+### Module: process
+Date      : 2026-12-07 15:46:29
+OS        : Ubuntu 26.04.1 LTS
+Kernel    : 7.0.0-48-generic
+CPU cores : 5
+Memory    : 5.6Gi
+Compiler  : gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+
+========== 1. fork() and wait() ==========
+[Parent] PID = 30886
+  [Child 0] PID = 30888, PPID = 30886
+[Parent] Child 30888 exited normally, exit code = 10
+  [Child 1] PID = 30889, PPID = 30886
+  [Child 2] PID = 30890, PPID = 30886
+[Parent] Child 30890 exited normally, exit code = 12
+[Parent] Child 30889 exited normally, exit code = 11
+[Parent] Child 30891 was killed by signal 15 (Terminated)
+
+========== 2. exec() ==========
+  [Child] PID = 30892 calling execlp("uname", "-sr")
+Linux 7.0.0-48-generic
+[Parent] Child 30892 exited normally, exit code = 0
+
+========== 3. Zombie process ==========
+[Parent] Child 30893 terminated but not reaped yet:
+    PID    PPID STAT CMD
+  30893   30886 Z+   [process] <defunct>
+[Parent] After waitpid(), the zombie is removed:
+    PID    PPID STAT CMD
+
+========== 4. Orphan process ==========
+  [Grandchild] PID = 30900, PPID before = 30899
+  [Grandchild] PID = 30900, PPID after  = 9399 (adopted)
+
+[Parent] All demonstrations completed.
+
+Elapsed: 4.04 s

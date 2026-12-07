@@ -1,0 +1,26 @@
+Automated test report - 2026-12-07 15:45:31
+Kernel 7.0.0-48-generic, 5 CPU cores
+--------------------------------------------------------------------------
+TC-01  fork(): 3 children exit with codes 10, 11, 12              PASS
+TC-02  wait(): parent detects child killed by SIGTERM             PASS
+TC-03  exec(): child image replaced by uname                      PASS
+TC-04  Zombie process observed (STAT = Z)                         PASS
+TC-05  Orphan process adopted by a new parent                     PASS
+TC-06  Unprotected counter shows a race condition                 PASS
+TC-07  Mutex counter correct in all 3 trials                      PASS
+TC-08  Atomic counter correct in all 3 trials                     PASS
+TC-09  Producer-consumer: no item lost                            PASS
+TC-10  Producer-consumer: buffer count always within 0..3         PASS
+TC-11  Deadlock created and detected by the watchdog              PASS
+TC-12  Lock ordering: completes, total balance consistent         PASS
+TC-13  Trylock + back-off: completes, total balance consistent    PASS
+TC-14  First-Fit: P4 (426 KB) must wait                           PASS
+TC-15  Best-Fit: all 4 processes allocated                        PASS
+TC-16  Worst-Fit: P4 (426 KB) must wait                           PASS
+TC-17  Demand paging: malloc(100 MB) adds < 1 MB to RSS           PASS
+TC-18  Demand paging: touching 100 MB adds > 90 MB to RSS         PASS
+TC-19  free(): memory returned to the OS                          PASS
+TC-20  ThreadSanitizer reports the race in inc_unsafe only        PASS
+--------------------------------------------------------------------------
+Total: 20   Passed: 20   Failed: 0
+Report saved to results/test_report.txt

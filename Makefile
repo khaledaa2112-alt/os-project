@@ -25,3 +25,11 @@ clean:
 > rm -rf build
 
 .PHONY: all clean tsan asan
+
+run: all
+> ./scripts/run.sh
+
+test: all
+> ./tests/run_tests.sh
+
+.PHONY: run test

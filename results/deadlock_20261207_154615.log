@@ -1,0 +1,33 @@
+### Module: deadlock
+Date      : 2026-12-07 15:46:15
+OS        : Ubuntu 26.04.1 LTS
+Kernel    : 7.0.0-48-generic
+CPU cores : 5
+Memory    : 5.6Gi
+Compiler  : gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+
+========== 1. Deadlock (opposite lock order) ==========
+  [Thread 2] holds lock B, waiting for lock A...
+  [Thread 1] holds lock A, waiting for lock B...
+[Watchdog] No progress after 3 seconds -> DEADLOCK detected
+[Watchdog] Thread states of the blocked process:
+    PID     LWP STAT WCHAN                CMD
+  30845   30845 Sl+  futex_do_wait        /home/vboxuser/os_project/build/deadlock
+  30845   30846 Sl+  futex_do_wait        /home/vboxuser/os_project/build/deadlock
+  30845   30847 Sl+  futex_do_wait        /home/vboxuser/os_project/build/deadlock
+[Watchdog] Deadlocked process 30845 terminated (signal 9)
+
+========== 2. Prevention A: global lock ordering (no circular wait) ==========
+Workers = 4, transfers per worker = 200000, accounts = 5
+Total balance before = 5000, after = 5000  [CONSISTENT]
+Completed in 0.0545 s without deadlock
+
+========== 3. Prevention B: trylock + back-off (no hold and wait) ==========
+Workers = 4, transfers per worker = 200000, accounts = 5
+Total balance before = 5000, after = 5000  [CONSISTENT]
+Completed in 0.0390 s without deadlock, back-off retries = 26412
+
+All deadlock demonstrations completed.
+
+Elapsed: 3.21 s
