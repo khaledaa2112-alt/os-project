@@ -1,0 +1,28 @@
+
+========== 1. fork() and wait() ==========
+[Parent] PID = 30176
+  [Child 0] PID = 30178, PPID = 30176
+  [Child 1] PID = 30179, PPID = 30176
+[Parent] Child 30178 exited normally, exit code = 10
+  [Child 2] PID = 30180, PPID = 30176
+[Parent] Child 30179 exited normally, exit code = 11
+[Parent] Child 30180 exited normally, exit code = 12
+[Parent] Child 30182 was killed by signal 15 (Terminated)
+
+========== 2. exec() ==========
+  [Child] PID = 30183 calling execlp("uname", "-sr")
+Linux 7.0.0-48-generic
+[Parent] Child 30183 exited normally, exit code = 0
+
+========== 3. Zombie process ==========
+[Parent] Child 30184 terminated but not reaped yet:
+    PID    PPID STAT CMD
+  30184   30176 Z+   [process] <defunct>
+[Parent] After waitpid(), the zombie is removed:
+    PID    PPID STAT CMD
+
+========== 4. Orphan process ==========
+  [Grandchild] PID = 30189, PPID before = 30188
+  [Grandchild] PID = 30189, PPID after  = 9399 (adopted)
+
+[Parent] All demonstrations completed.

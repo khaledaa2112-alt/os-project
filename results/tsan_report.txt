@@ -1,0 +1,45 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=30375)
+  Read of size 8 at 0x555555559040 by thread T2:
+    #0 inc_unsafe src/threads.c:36 (threads+0x15c5) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Previous write of size 8 at 0x555555559040 by thread T1:
+    #0 inc_unsafe src/threads.c:36 (threads+0x15df) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Location is global 'counter' of size 8 at 0x555555559040 (threads+0x5040)
+
+  Thread T2 (tid=30379, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 run_experiment src/threads.c:72 (threads+0x1992) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+    #2 main src/threads.c:173 (threads+0x270f) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Thread T1 (tid=30378, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 run_experiment src/threads.c:72 (threads+0x1992) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+    #2 main src/threads.c:173 (threads+0x270f) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+SUMMARY: ThreadSanitizer: data race src/threads.c:36 in inc_unsafe
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=30375)
+  Write of size 8 at 0x555555559040 by thread T8:
+    #0 inc_unsafe src/threads.c:36 (threads+0x15df) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Previous write of size 8 at 0x555555559040 by thread T7:
+    #0 inc_unsafe src/threads.c:36 (threads+0x15df) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Location is global 'counter' of size 8 at 0x555555559040 (threads+0x5040)
+
+  Thread T8 (tid=30385, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 run_experiment src/threads.c:72 (threads+0x1992) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+    #2 main src/threads.c:173 (threads+0x270f) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+  Thread T7 (tid=30384, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 run_experiment src/threads.c:72 (threads+0x1992) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+    #2 main src/threads.c:173 (threads+0x270f) (BuildId: e6f43c0030043bbbcf4839e7827b019fa20f322f)
+
+SUMMARY: ThreadSanitizer: data race src/threads.c:36 in inc_unsafe
+==================
+ThreadSanitizer: reported 2 warnings
