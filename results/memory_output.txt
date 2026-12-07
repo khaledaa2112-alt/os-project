@@ -1,0 +1,39 @@
+
+========== 1. Classic example: holes 100,500,200,300,600 KB; requests 212,417,112,426 KB ==========
+
+-- First-Fit --
+  P1 (212 KB) -> hole of 500 KB at address  150, leftover 288 KB
+  P2 (417 KB) -> hole of 600 KB at address 1300, leftover 183 KB
+  P3 (112 KB) -> hole of 288 KB at address  362, leftover 176 KB
+  P4 (426 KB) -> no hole large enough, must WAIT
+  Remaining holes: 100 176 200 300 183  (total free = 959 KB, external fragmentation = 68.7%)
+
+-- Best-Fit --
+  P1 (212 KB) -> hole of 300 KB at address  950, leftover  88 KB
+  P2 (417 KB) -> hole of 500 KB at address  150, leftover  83 KB
+  P3 (112 KB) -> hole of 200 KB at address  700, leftover  88 KB
+  P4 (426 KB) -> hole of 600 KB at address 1300, leftover 174 KB
+  Remaining holes: 100 83 88 88 174  (total free = 533 KB, external fragmentation = 67.4%)
+
+-- Worst-Fit --
+  P1 (212 KB) -> hole of 600 KB at address 1300, leftover 388 KB
+  P2 (417 KB) -> hole of 500 KB at address  150, leftover  83 KB
+  P3 (112 KB) -> hole of 388 KB at address 1512, leftover 276 KB
+  P4 (426 KB) -> no hole large enough, must WAIT
+  Remaining holes: 100 83 200 300 276  (total free = 959 KB, external fragmentation = 68.7%)
+
+========== 2. Dynamic workload: 1024 KB memory, 5000 operations, requests 10-150 KB ==========
+Strategy   | Requests |      Failed (rate) | Avg holes | Avg ext.frag |   Avg util. | Avg scan
+First-Fit  |     2784 |      557 ( 20.0%) |       4.9 |       46.3% |       60.9% |      9.5
+Best-Fit   |     2781 |      551 ( 19.8%) |       4.8 |       42.3% |       61.3% |     13.7
+Worst-Fit  |     2788 |      566 ( 20.3%) |       4.6 |       54.3% |       56.9% |     12.9
+
+========== 3. Real memory: malloc() and demand paging ==========
+Page size = 4096 bytes
+VmRSS at start                         :    2016 KB
+VmRSS after malloc(100 MB)             :    2020 KB  (virtual only, no pages yet)
+VmRSS after touching first 50 MB       :   53216 KB  (pages faulted in on access)
+VmRSS after touching all 100 MB        :  104416 KB
+VmRSS after free()                     :    2016 KB  (memory returned to the OS)
+
+All memory demonstrations completed.
